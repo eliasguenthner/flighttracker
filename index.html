@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flighttracker Vorschau</title>
+<title>Happy Birthday Kilian</title>
 <meta name="claude:search" content="Nachbildung eines 64x32 LED Matrix Panels, das Flugzeuge in der Nähe anzeigt: Rufzeichen, Route, Airline als Laufschrift, Höhe und Tempo. Man wechselt zwischen zwei Standorten und stellt die Helligkeit ein. Dunkle Seite mit leuchtenden LED Punkten, wie eine Abflugtafel im Kleinformat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -31,8 +31,8 @@ input[type=range]{width:160px;accent-color:var(--rose);height:44px}
 </head>
 <body>
 <main>
-<h1>So sieht dein Flighttracker aus</h1>
-<p>Nachbildung des 64x32 Panels mit derselben Schrift, demselben Layout und demselben Takt wie die Firmware. Die Flüge sind echt, aber ein Schnappschuss: Die Seite ruft selbst keine Daten ab.</p>
+<h1>Happy Birthday Kilian</h1>
+<p>Dein eigener Flighttracker.</p>
 
 <div class="frame"><canvas id="led" width="1280" height="640" aria-label="LED Panel"></canvas></div>
 
@@ -42,7 +42,6 @@ input[type=range]{width:160px;accent-color:var(--rose);height:44px}
   <label>Helligkeit <input id="bright" type="range" min="10" max="100" value="40"> <span id="bv">40 %</span></label>
   <button id="next">Nächster Flug</button>
 </div>
-<p class="meta">Flugdaten vom 26.12.2026, 00:33 UTC · Wechsel alle 8 Sekunden, lange Airline Namen laufen vorher einmal ganz durch · 40 % ist die Voreinstellung der Firmware</p>
 
 <div class="list" id="list"></div>
 </main>
@@ -130,7 +129,7 @@ function renderList() {
   const fl = DATA[loc].flights, cur = fl.length ? idx % fl.length : -1;
   const box = document.getElementById('list');
   box.textContent = '';
-  if (!fl.length) { const d = document.createElement('div'); d.textContent = 'Gerade kein Flugzeug im Umkreis. Das Panel zeigt dann die Uhrzeit.'; box.append(d); return; }
+  if (!fl.length) { const d = document.createElement('div'); d.textContent = 'Gerade fliegt hier nichts. Dann zeigt das Panel die Uhrzeit.'; box.append(d); return; }
   fl.forEach((a, i) => {
     const d = document.createElement('div'); if (i === cur) d.className = 'on';
     const b = document.createElement('b'); b.textContent = a.cs;
